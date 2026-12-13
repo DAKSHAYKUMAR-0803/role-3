@@ -1,0 +1,697 @@
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * - Keep every @import in this top block, above @theme and the rest of the file. Install an
+ *   npm package before @importing its CSS. Never @import a remote URL (web fonts, CDN CSS): the
+ *   build resolves @import from the filesystem. Load those with a <link> in the head() of
+ *   src/routes/__root.tsx and name the family in a --font-* token in @theme inline below.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system definition.
+ *
+ * The design lives in this file: oklch color tokens on the shadcn variables
+ * (--background, --foreground, --primary, --secondary, --muted, --accent, ...) plus
+ * new tokens as needed, font tokens, and custom styles and animations.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-surface: var(--surface);
+  --color-violet: var(--violet);
+  --color-warning: var(--warning);
+  --color-success: var(--success);
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Sora", "Manrope", ui-sans-serif, system-ui, sans-serif;
+}
+
+/* One dark theme: midnight navy, electric cyan, neon blue, soft violet. */
+:root {
+  color-scheme: dark;
+  --radius: 0.875rem;
+  --background: oklch(0.14 0.032 270.3);
+  --surface: oklch(0.187 0.04 267.2);
+  --foreground: oklch(0.985 0.005 250);
+  --card: oklch(0.187 0.04 267.2);
+  --card-foreground: oklch(0.985 0.005 250);
+  --popover: oklch(0.187 0.04 267.2);
+  --popover-foreground: oklch(0.985 0.005 250);
+  --primary: oklch(0.844 0.146 209.3);
+  --primary-foreground: oklch(0.14 0.032 270.3);
+  --secondary: oklch(0.224 0.051 267.3);
+  --secondary-foreground: oklch(0.985 0.005 250);
+  --muted: oklch(0.224 0.051 267.3);
+  --muted-foreground: oklch(0.78 0.028 258);
+  --accent: oklch(0.583 0.227 267.3);
+  --accent-foreground: oklch(0.985 0.005 250);
+  --violet: oklch(0.709 0.159 293.5);
+  --warning: oklch(0.84 0.15 82);
+  --success: oklch(0.82 0.17 158);
+  --destructive: oklch(0.7 0.2 22);
+  --destructive-foreground: oklch(0.985 0.005 250);
+  --border: oklch(1 0 0 / 11%);
+  --input: oklch(1 0 0 / 16%);
+  --ring: oklch(0.844 0.146 209.3);
+  --chart-1: oklch(0.844 0.146 209.3);
+  --chart-2: oklch(0.583 0.227 267.3);
+  --chart-3: oklch(0.709 0.159 293.5);
+  --chart-4: oklch(0.84 0.15 82);
+  --chart-5: oklch(0.82 0.17 158);
+  --sidebar: oklch(0.187 0.04 267.2);
+  --sidebar-foreground: oklch(0.985 0.005 250);
+  --sidebar-primary: oklch(0.844 0.146 209.3);
+  --sidebar-primary-foreground: oklch(0.14 0.032 270.3);
+  --sidebar-accent: oklch(0.224 0.051 267.3);
+  --sidebar-accent-foreground: oklch(0.985 0.005 250);
+  --sidebar-border: oklch(1 0 0 / 11%);
+  --sidebar-ring: oklch(0.844 0.146 209.3);
+
+  --gradient-brand: linear-gradient(115deg, var(--primary), var(--accent) 58%, var(--violet));
+  --shadow-glow: 0 0 48px -10px color-mix(in oklab, var(--primary) 60%, transparent);
+  --shadow-deep: 0 30px 70px -34px oklch(0 0 0 / 0.85);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--primary);
+    outline-offset: 3px;
+  }
+}
+
+/* ---------- Utilities ---------- */
+@utility font-display {
+  font-family: var(--font-display);
+}
+
+@utility glass {
+  background: linear-gradient(
+    145deg,
+    color-mix(in oklab, var(--foreground) 9%, transparent),
+    color-mix(in oklab, var(--foreground) 2.5%, transparent)
+  );
+  border: 1px solid color-mix(in oklab, var(--foreground) 13%, transparent);
+  backdrop-filter: blur(18px) saturate(140%);
+  box-shadow:
+    inset 0 1px 0 color-mix(in oklab, var(--foreground) 14%, transparent),
+    var(--shadow-deep);
+}
+
+@utility glow-ring {
+  box-shadow:
+    0 0 0 1px color-mix(in oklab, var(--primary) 30%, transparent),
+    inset 0 1px 0 color-mix(in oklab, var(--foreground) 14%, transparent),
+    var(--shadow-glow),
+    var(--shadow-deep);
+}
+
+@utility text-gradient {
+  background-image: var(--gradient-brand);
+  background-clip: text;
+  color: transparent;
+}
+
+@utility bg-grid {
+  background-image:
+    linear-gradient(color-mix(in oklab, var(--primary) 14%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in oklab, var(--primary) 14%, transparent) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+@utility section {
+  scroll-margin-top: 5.5rem;
+  padding: 3.5rem 1.25rem;
+  @media (min-width: 640px) {
+    padding: 5rem 2rem;
+  }
+  @media (min-width: 1024px) {
+    padding: 6.5rem 2rem;
+  }
+}
+
+@utility perspective {
+  perspective: 1000px;
+}
+
+@utility tilt-card {
+  transform-style: preserve-3d;
+  transition:
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.45s ease,
+    border-color 0.45s ease;
+  @media (hover: hover) {
+    &:hover {
+      transform: translateY(-8px) rotateX(4deg);
+      border-color: color-mix(in oklab, var(--primary) 45%, transparent);
+      box-shadow:
+        inset 0 1px 0 color-mix(in oklab, var(--foreground) 16%, transparent),
+        var(--shadow-glow),
+        var(--shadow-deep);
+    }
+  }
+}
+
+@utility icon-tile {
+  display: inline-grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  flex-shrink: 0;
+  border-radius: 0.9rem;
+  color: var(--primary);
+  background: color-mix(in oklab, var(--primary) 12%, transparent);
+  border: 1px solid color-mix(in oklab, var(--primary) 30%, transparent);
+  box-shadow: 0 0 24px -8px color-mix(in oklab, var(--primary) 70%, transparent);
+}
+
+@utility btn-primary {
+  color: var(--primary-foreground);
+  background-image: linear-gradient(115deg, var(--primary), color-mix(in oklab, var(--primary) 55%, var(--accent)));
+  box-shadow:
+    inset 0 1px 0 oklch(1 0 0 / 0.45),
+    0 10px 30px -10px color-mix(in oklab, var(--primary) 75%, transparent);
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    filter 0.25s ease;
+  @media (hover: hover) {
+    &:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.08);
+      box-shadow:
+        inset 0 1px 0 oklch(1 0 0 / 0.45),
+        0 16px 40px -10px color-mix(in oklab, var(--primary) 85%, transparent);
+    }
+  }
+  &:active {
+    transform: translateY(0) scale(0.98);
+  }
+}
+
+@utility btn-ghost {
+  color: var(--foreground);
+  background: color-mix(in oklab, var(--foreground) 5%, transparent);
+  border: 1px solid color-mix(in oklab, var(--foreground) 18%, transparent);
+  backdrop-filter: blur(12px);
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    background 0.25s ease;
+  @media (hover: hover) {
+    &:hover {
+      transform: translateY(-2px);
+      border-color: color-mix(in oklab, var(--primary) 60%, transparent);
+      background: color-mix(in oklab, var(--primary) 9%, transparent);
+    }
+  }
+}
+
+@utility btn-start {
+  color: var(--primary-foreground);
+  background-image: linear-gradient(135deg, var(--primary), color-mix(in oklab, var(--primary) 45%, var(--accent)));
+  box-shadow:
+    inset 0 2px 0 oklch(1 0 0 / 0.5),
+    inset 0 -10px 30px color-mix(in oklab, var(--accent) 35%, transparent),
+    0 24px 60px -18px color-mix(in oklab, var(--primary) 80%, transparent);
+  transition:
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.3s ease;
+  @media (hover: hover) {
+    &:hover:not(:disabled) {
+      transform: translateY(-4px) scale(1.01);
+      filter: brightness(1.07);
+    }
+  }
+  &:active:not(:disabled) {
+    transform: scale(0.985);
+  }
+  &:disabled {
+    cursor: not-allowed;
+    color: var(--muted-foreground);
+    background-image: none;
+    background-color: var(--secondary);
+    border: 1px dashed color-mix(in oklab, var(--foreground) 25%, transparent);
+    box-shadow: none;
+  }
+}
+
+@utility btn-stop {
+  color: var(--foreground);
+  background: color-mix(in oklab, var(--destructive) 16%, var(--surface));
+  border: 2px solid color-mix(in oklab, var(--destructive) 65%, transparent);
+  box-shadow: 0 20px 50px -22px color-mix(in oklab, var(--destructive) 80%, transparent);
+  transition:
+    transform 0.25s ease,
+    background 0.25s ease;
+  @media (hover: hover) {
+    &:hover {
+      background: color-mix(in oklab, var(--destructive) 26%, var(--surface));
+    }
+  }
+  &:active {
+    transform: scale(0.99);
+  }
+}
+
+@utility pulse-dot {
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+
+@utility rise {
+  animation: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@utility orb-enter {
+  animation: orb-enter 1.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* ---------- Ambient background ---------- */
+.aurora {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+  background:
+    radial-gradient(55% 45% at 12% 0%, color-mix(in oklab, var(--accent) 26%, transparent), transparent 70%),
+    radial-gradient(45% 40% at 92% 12%, color-mix(in oklab, var(--violet) 18%, transparent), transparent 70%),
+    radial-gradient(60% 45% at 50% 105%, color-mix(in oklab, var(--primary) 13%, transparent), transparent 70%);
+  background-size: 140% 140%;
+  animation: aurora 22s ease-in-out infinite alternate;
+}
+.aurora.absolute {
+  position: absolute;
+  z-index: 0;
+}
+.aurora::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(color-mix(in oklab, var(--foreground) 4%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in oklab, var(--foreground) 4%, transparent) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse at 50% 20%, black 0%, transparent 72%);
+}
+
+/* ---------- Viewfinder ---------- */
+.viewfinder .corner {
+  position: absolute;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-color: var(--primary);
+  border-radius: 3px;
+  filter: drop-shadow(0 0 6px var(--primary));
+  pointer-events: none;
+}
+.scan-sweep {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 28%;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    color-mix(in oklab, var(--primary) 16%, transparent) 80%,
+    color-mix(in oklab, var(--primary) 85%, transparent)
+  );
+  animation: scan-sweep 3.2s linear infinite;
+}
+
+/* ---------- Hero 3D lens ---------- */
+.orb-stage {
+  --mx: 0;
+  --my: 0;
+  position: relative;
+  aspect-ratio: 1;
+  width: 100%;
+  perspective: 1100px;
+}
+.orb-tilt {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform: rotateX(calc(var(--my) * -9deg)) rotateY(calc(var(--mx) * 12deg));
+  transition: transform 0.3s ease-out;
+}
+.orb-halo {
+  position: absolute;
+  inset: 4%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    color-mix(in oklab, var(--primary) 55%, transparent) 0%,
+    color-mix(in oklab, var(--accent) 30%, transparent) 42%,
+    transparent 68%
+  );
+  filter: blur(28px);
+  animation: orb-pulse 6s ease-in-out infinite;
+}
+.orb-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid color-mix(in oklab, var(--primary) 32%, transparent);
+  border-top-color: var(--primary);
+  box-shadow:
+    0 0 26px -6px color-mix(in oklab, var(--primary) 70%, transparent),
+    inset 0 0 26px -10px color-mix(in oklab, var(--primary) 60%, transparent);
+}
+.orb-ring::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: -5px;
+  width: 10px;
+  height: 10px;
+  margin-top: -5px;
+  border-radius: 50%;
+  background: var(--primary);
+  box-shadow: 0 0 18px 5px color-mix(in oklab, var(--primary) 70%, transparent);
+}
+.orb-ring-1 {
+  inset: 8%;
+  animation: ring-1 14s linear infinite;
+}
+.orb-ring-2 {
+  inset: 16%;
+  border-color: color-mix(in oklab, var(--accent) 45%, transparent);
+  border-bottom-color: var(--accent);
+  animation: ring-2 20s linear infinite;
+}
+.orb-ring-2::after {
+  background: var(--violet);
+  box-shadow: 0 0 18px 5px color-mix(in oklab, var(--violet) 70%, transparent);
+}
+.orb-ring-3 {
+  inset: 0;
+  border-style: dashed;
+  border-color: color-mix(in oklab, var(--violet) 38%, transparent);
+  box-shadow: none;
+  animation: ring-3 36s linear infinite;
+}
+.orb-ring-3::after {
+  display: none;
+}
+.orb-core {
+  position: absolute;
+  inset: 27%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 32% 26%,
+    oklch(0.97 0.03 210) 0%,
+    var(--primary) 10%,
+    var(--accent) 40%,
+    oklch(0.22 0.09 270) 72%,
+    var(--background) 100%
+  );
+  box-shadow:
+    inset -18px -26px 50px oklch(0.1 0.04 270 / 0.9),
+    inset 10px 14px 30px color-mix(in oklab, var(--primary) 35%, transparent);
+  animation: orb-float 7s ease-in-out infinite;
+}
+.orb-lens {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  clip-path: circle(50%);
+}
+.orb-lens > * {
+  position: absolute;
+}
+.orb-iris {
+  inset: 14%;
+  border-radius: 50%;
+  background: repeating-conic-gradient(
+    from 0deg,
+    color-mix(in oklab, var(--primary) 70%, transparent) 0deg 2deg,
+    transparent 2deg 9deg
+  );
+  mask-image: radial-gradient(circle, transparent 40%, black 43%, black 68%, transparent 71%);
+  animation: spin 28s linear infinite;
+}
+.orb-pupil {
+  inset: 34%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, oklch(0.32 0.11 265), oklch(0.08 0.03 270) 70%);
+  box-shadow:
+    0 0 0 2px color-mix(in oklab, var(--primary) 70%, transparent),
+    0 0 34px color-mix(in oklab, var(--primary) 80%, transparent);
+}
+.orb-glint {
+  top: 13%;
+  left: 19%;
+  width: 28%;
+  height: 16%;
+  border-radius: 50%;
+  background: oklch(1 0 0 / 0.6);
+  filter: blur(8px);
+  transform: rotate(-28deg);
+}
+.orb-scan {
+  left: 0;
+  right: 0;
+  height: 24%;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    color-mix(in oklab, var(--primary) 40%, transparent) 82%,
+    oklch(0.97 0.03 210)
+  );
+  opacity: 0.55;
+  animation: orb-scan 3.8s ease-in-out infinite;
+}
+.orb-particle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--primary);
+  box-shadow: 0 0 10px 2px color-mix(in oklab, var(--primary) 70%, transparent);
+  animation: particle 5s ease-in-out infinite;
+}
+.orb-chip {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+  animation: chip-float 6s ease-in-out infinite;
+}
+@media (min-width: 1024px) {
+  .orb-chip {
+    font-size: 0.9rem;
+    padding: 0.6rem 1rem;
+  }
+}
+
+/* ---------- Keyframes ---------- */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes orb-enter {
+  from {
+    opacity: 0;
+    transform: scale(0.82);
+    filter: blur(14px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0);
+  }
+}
+@keyframes aurora {
+  from {
+    background-position: 0% 0%;
+  }
+  to {
+    background-position: 100% 60%;
+  }
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes ring-1 {
+  from {
+    transform: rotateX(72deg) rotateZ(0deg);
+  }
+  to {
+    transform: rotateX(72deg) rotateZ(360deg);
+  }
+}
+@keyframes ring-2 {
+  from {
+    transform: rotateY(66deg) rotateX(18deg) rotateZ(360deg);
+  }
+  to {
+    transform: rotateY(66deg) rotateX(18deg) rotateZ(0deg);
+  }
+}
+@keyframes ring-3 {
+  from {
+    transform: rotateX(58deg) rotateY(-28deg) rotateZ(0deg);
+  }
+  to {
+    transform: rotateX(58deg) rotateY(-28deg) rotateZ(360deg);
+  }
+}
+@keyframes orb-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+@keyframes orb-pulse {
+  0%,
+  100% {
+    opacity: 0.75;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+}
+@keyframes orb-scan {
+  0% {
+    top: -30%;
+  }
+  60%,
+  100% {
+    top: 105%;
+  }
+}
+@keyframes scan-sweep {
+  from {
+    top: -30%;
+  }
+  to {
+    top: 100%;
+  }
+}
+@keyframes particle {
+  0%,
+  100% {
+    opacity: 0.15;
+    transform: translateY(0) scale(0.7);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-14px) scale(1.15);
+  }
+}
+@keyframes chip-float {
+  0%,
+  100% {
+    transform: translateZ(90px) translateY(0);
+  }
+  50% {
+    transform: translateZ(90px) translateY(-10px);
+  }
+}
+@keyframes pulse-dot {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 color-mix(in oklab, currentColor 0%, var(--success));
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.55;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
